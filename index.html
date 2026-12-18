@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tirtha Sha</title>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Changes highlight color when someone selects text on your site */
+    ::selection {
+      background-color: #1b6e2d;
+      color: white;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: white;
+      color: #222;
+      max-width: 680px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    /* Top navbar with animated underline on hover */
+    nav {
+      margin-bottom: 10px;
+    }
+
+    nav a {
+      position: relative;
+      text-decoration: none;
+      color: #222;
+      font-weight: bold;
+      margin-right: 6px;
+      padding-bottom: 3px;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: #1b6e2d;
+      transition: width 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #1b6e2d;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #ddd;
+      margin: 25px 0;
+    }
+
+    /* Blinking cursor after your name */
+    h1 {
+      font-family: "Courier New", monospace;
+      margin-bottom: 4px;
+    }
+
+    h1::after {
+      content: "_";
+      color: #1b6e2d;
+      animation: blink 1s step-end infinite;
+    }
+
+    h2 {
+      margin-top: 0;
+      font-weight: normal;
+      font-size: 18px;
+      color: #555;
+    }
+
+    /* Live pulsing dot next to the graduation countdown */
+    #grad-countdown {
+      display: inline-block;
+      font-family: "Courier New", monospace;
+      font-size: 14px;
+      background-color: #f4f9f5;
+      border: 1px dashed #1b6e2d;
+      padding: 6px 12px;
+    }
+
+    #grad-countdown::before {
+      content: "● ";
+      color: #1b6e2d;
+      animation: pulse 1.5s infinite;
+    }
+
+    /* Cleaner table with row hover */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f7f7f7;
+      width: 30%;
+    }
+
+    tr {
+      transition: background-color 0.2s;
+    }
+
+    tr:hover {
+      background-color: #f4f9f5;
+    }
+
+    /* Tactile buttons that physically push down when clicked */
+    button {
+      background-color: white;
+      color: #222;
+      border: 2px solid #222;
+      padding: 7px 14px;
+      margin: 0 6px 8px 0;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 3px 3px 0px #222;
+      transition: transform 0.1s, box-shadow 0.1s, background-color 0.15s;
+    }
+
+    button:hover {
+      background-color: #e8f5eb;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0px #1b6e2d;
+    }
+
+    button:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0px 0px 0px #222;
+    }
+
+    #interest-box {
+      border-left: 3px solid #1b6e2d;
+      padding: 8px 12px;
+      background-color: #fafafa;
+    }
+
+    /* Polaroid-style border that tilts slightly on hover */
+    img {
+      max-width: 100%;
+      border: 2px solid #222;
+      padding: 5px;
+      background-color: white;
+      box-shadow: 5px 5px 0px #ddd;
+      margin-bottom: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    img:hover {
+      transform: rotate(-1.5deg) scale(1.02);
+      box-shadow: 7px 7px 0px #1b6e2d;
+    }
+
+    a {
+      color: #1b6e2d;
+    }
+
+    footer {
+      color: #666;
+    }
+
+    /* Keyframe animations */
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#about">About</a> |
+    <a href="#interests">Interests</a> |
+    <a href="#school">School</a> |
+    <a href="#fun">Extras</a>
+  </nav>
+
+  <hr>
+
+  <div id="about">
+    <h1>Tirtha Sha</h1>
+    <h2>Programmer, BXSCI Sophomore, Class of 2029</h2>
+    <p>Welcome to my personal page. Here is some basic info about me and the stuff I'm into.</p>
+    <p><strong id="grad-countdown">Loading countdown...</strong></p>
+
+    <table border="1" cellpadding="6">
+      <tr>
+        <th>School</th>
+        <td>The Bronx High School of Science</td>
+      </tr>
+      <tr>
+        <th>Grade</th>
+        <td>Sophomore (Class of 2029)</td>
+      </tr>
+      <tr>
+        <th>Learning</th>
+        <td>HTML, CSS, JavaScript</td>
+      </tr>
+      <tr>
+        <th>Location</th>
+        <td>NYC</td>
+      </tr>
+    </table>
+  </div>
+
+  <hr>
+
+  <div id="interests">
+    <h3>My Interests</h3>
+    <p>Click a button to see more:</p>
+
+    <button onclick="pickInterest('coding')">Coding</button>
+    <button onclick="pickInterest('astronomy')">Astronomy</button>
+    <button onclick="pickInterest('robotics')">Robotics</button>
+    <button onclick="pickInterest('soccer')">Soccer</button>
+
+    <p id="interest-box">
+      <strong>Coding:</strong> I like making small web projects and learning how websites and programs work.
+    </p>
+  </div>
+
+  <hr>
+
+  <div id="school">
+    <h3>My School</h3>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/BronxScience.jpg/330px-BronxScience.jpg" alt="Bronx Science" width="440">
+    <br>
+    <a href="https://www.bxscience.edu/" target="_blank">Visit BXSCI</a>
+  </div>
+
+  <hr>
+
+  <div id="fun">
+    <h3>Extras</h3>
+    <button onclick="randomFact()">Show Random Fact</button>
+    <p id="fact-text">Click the button for a random fact about me.</p>
+
+    <button onclick="addClick()">Say Hi</button>
+    <span id="hi-count">0 people said hi (this session)</span>
+  </div>
+
+  <hr>
+
+  <footer>
+    <small>Made by Tirtha Sha</small>
+  </footer>
+
+  <script>
+    // Days left until graduation
+    var gradDate = new Date("June 25, 2029");
+    var today = new Date();
+    var diffTime = gradDate - today;
+    var diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    document.getElementById("grad-countdown").innerText = diffDays + " days until Class of 2029 graduation";
+
+    // Switch interest text
+    function pickInterest(topic) {
+      var box = document.getElementById("interest-box");
+
+      if (topic == "coding") {
+        box.innerHTML = "<strong>Coding:</strong> I like making small web projects and learning how websites and programs work.";
+      } else if (topic == "astronomy") {
+        box.innerHTML = "<strong>Astronomy:</strong> I'm into space, planets, and astronomy (even if NYC light pollution makes stargazing hard).";
+      } else if (topic == "robotics") {
+        box.innerHTML = "<strong>Robotics:</strong> Building robots and coding them to actually move and do stuff.";
+      } else if (topic == "soccer") {
+        box.innerHTML = "<strong>Soccer:</strong> Playing soccer and keeping up with matches.";
+      }
+    }
+
+    // Random facts array
+    var facts = [
+      "I made this website using plain HTML, CSS, and JS.",
+      "I go to Bronx Science.",
+      "I'm interested in both robotics and astronomy.",
+      "I play soccer in my free time."
+    ];
+
+    function randomFact() {
+      var randomIndex = Math.floor(Math.random() * facts.length);
+      document.getElementById("fact-text").innerText = facts[randomIndex];
+    }
+
+    // Simple click counter
+    var count = 0;
+    function addClick() {
+      count = count + 1;
+      document.getElementById("hi-count").innerText = count + " clicks!";
+    }
+  </script>
+
+</body>
+</html>
